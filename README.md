@@ -1,6 +1,5 @@
 # RPGTranslationPatcher
-
-把已有的 JSON 翻译字典应用到 RPG Maker 游戏。macOS 界面由 Java Swing 提供，翻译逻辑由 Python 在本机执行。无需联网、登录或配置 API 密钥。
+解决了Linux和macOS无法用外挂翻译导致只能啃生肉的问题，大幅度加强了Steamdeck玩rpgmaker游戏的深度。
 
 **v0.5.2** · [翻译字典示例](examples/translation.example.json) · [更新记录](CHANGELOG.md) · [隐私说明](docs/PRIVACY.md) · [模块和扩展接口](docs/ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
 
