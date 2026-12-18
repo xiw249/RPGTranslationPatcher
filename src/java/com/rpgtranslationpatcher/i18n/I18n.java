@@ -1,0 +1,90 @@
+package com.rpgtranslationpatcher.i18n;
+
+import java.util.Locale;
+import java.util.Map;
+public final class I18n {
+    public static String language(Locale l) {
+        if (l.getLanguage().equals("ja")) return "ja";
+        if (!l.getLanguage().equals("zh")) return "en";
+        return l.getScript().equals("Hant") || (l.getScript().isEmpty() && java.util.Set.of("TW","HK","MO").contains(l.getCountry())) ? "zh-Hant" : "zh-Hans";
+    }
+    public static String t(String key) {
+        String[] v = STRINGS.get(key); if (v == null) return key;
+        return switch(language(Locale.getDefault())) {case "zh-Hans" -> key; case "zh-Hant" -> v[0]; case "ja" -> v[2]; default -> v[1];};
+    }
+    private static final Map<String,String[]> STRINGS = Map.ofEntries(
+        Map.entry("打开译版文件夹",new String[]{"打開譯版資料夾","Open output folder","出力先を開く"}),
+        Map.entry("收起日志",new String[]{"收起記錄","Hide log","ログを閉じる"}),
+        Map.entry("查看日志",new String[]{"查看記錄","View log","ログを表示"}),
+        Map.entry("正在生成译版副本…",new String[]{"正在建立譯版副本…","Creating translated copy…","翻訳版を作成中…"}),
+        Map.entry("译版副本已生成",new String[]{"已建立譯版副本","Translated copy saved","翻訳版を保存しました"}),
+        Map.entry("拖入翻译 JSON，自动生成译版副本",new String[]{"拖入翻譯 JSON，自動建立譯版副本","Drop a JSON dictionary to create a translated copy","翻訳 JSON をドロップして翻訳版を作成"}),
+        Map.entry("选择字典后将自动检查并创建译版副本。请预留磁盘空间，原游戏保持不变。",new String[]{"選取字典後會自動檢查並建立譯版副本。請預留磁碟空間，原遊戲保持不變。","Choosing a dictionary starts the check and creates a separate copy. Allow space for the copy. The original game stays intact.","辞書を選ぶと自動でチェックし、翻訳版を別に作成します。空き容量を確保してください。元のゲームは変更されません。"}),
+        Map.entry("有内容被跳过，详情见日志。",new String[]{"部分內容已略過，詳情請見記錄。","Some items were skipped. See the log for details.","一部をスキップしました。詳細はログをご覧ください。"}),
+        Map.entry("正在检查游戏和翻译字典…",new String[]{"正在檢查遊戲與翻譯字典…","Checking the game and dictionary…","ゲームと翻訳辞書を確認中…"}),
+        Map.entry("没有可安全写入的匹配。请核对游戏版本和 JSON 原文，未生成副本。",new String[]{"沒有可安全寫入的項目。請核對遊戲版本與 JSON 原文，未建立副本。","No safe matches. Check the game version and source text in the JSON. No copy was created.","書き込める一致がないため、コピーは作成されませんでした。ゲームのバージョンと JSON の原文を確認してください。"}),
+        Map.entry("无法确认副本位置，请检查日志。",new String[]{"無法確認副本位置，請查看記錄。","Could not verify the output folder. Check the log.","出力先を確認できません。ログを確認してください。"}),
+        Map.entry("译版已写入，原游戏保持不变。",new String[]{"譯版已寫入，原遊戲維持不變。","Translation saved. The original game is unchanged.","翻訳データを保存しました。元のゲームは変更していません。"}),
+        Map.entry("仅生成了译版数据，请放入另备的游戏副本。",new String[]{"僅產生譯版資料，請放入另備的遊戲副本。","Only translated data was created. Put it in a separate copy of the game.","翻訳済みデータのみ作成しました。別途コピーしたゲームに入れてください。"}),
+        Map.entry("请从这个副本启动游戏。",new String[]{"請從這個副本啟動遊戲。","Launch the game from this copy.","このコピーからゲームを起動してください。"}),
+        Map.entry("写入完成",new String[]{"寫入完成","Translation saved","書き込み完了"}),
+        Map.entry("请手动打开输出目录。",new String[]{"請手動打開輸出資料夾。","Open the output folder manually.","出力フォルダーを手動で開いてください。"}),
+        Map.entry("请拖入游戏文件夹或归档",new String[]{"請拖入遊戲資料夾或封存檔","Drop a game folder or archive","ゲームフォルダーかアーカイブをドロップ"}),
+        Map.entry("正在识别游戏…",new String[]{"正在辨識遊戲…","Detecting game…","ゲームを検出中…"}),
+        Map.entry("未找到可识别的游戏数据。请直接选择游戏归档、Data 或 data 目录。",new String[]{"找不到可辨識的遊戲資料。請選擇封存檔、Data 或 data 資料夾。","No game data found. Select an archive or the Data/data folder.","ゲームデータがありません。アーカイブか Data フォルダーを選択してください。"}),
+        Map.entry("选择游戏",new String[]{"選擇遊戲","Choose game","ゲームを選択"}),
+        Map.entry("选择正确的引擎和路径",new String[]{"選擇正確的引擎及路徑","Select the engine and location","エンジンとフォルダーを選択"}),
+        Map.entry("处理未完成，请检查日志。",new String[]{"處理未完成，請檢查記錄。","Task stopped. Check the log.","処理を中止しました。ログを確認してください。"}),
+        Map.entry("已选择翻译字典",new String[]{"已選擇翻譯字典","Dictionary selected","翻訳辞書を選択済み"}),
+        Map.entry("选择归档或游戏目录",new String[]{"選擇封存檔或遊戲目錄","Select archive or folder","ゲームまたはアーカイブを選択"}),
+        Map.entry("请将游戏文件夹拖拽至此",new String[]{"請將遊戲資料夾拖曳至此","Drop your game folder here","ゲームフォルダーをここにドラッグ"}),
+        Map.entry("支持 RPG Maker MV / MZ",new String[]{"支援 RPG Maker MV / MZ","Supports RPG Maker MV / MZ","RPG Maker MV / MZ 対応"}),
+        Map.entry("选择游戏文件夹",new String[]{"選擇遊戲資料夾","Choose game folder","ゲームフォルダーを選択"}),
+        Map.entry("只读预演",new String[]{"唯讀預覽","Dry run","プレビュー（読み取り専用）"}),
+        Map.entry("开始汉化",new String[]{"開始翻譯","Apply translation","翻訳を適用"}),
+        Map.entry("重新选择",new String[]{"重新選擇","Reset","リセット"}),
+        Map.entry("授权 / 关于",new String[]{"授權 / 關於","License / About","ライセンス / 情報"}),
+        Map.entry("任务执行中，请等待结束，避免中途写入被终止。",new String[]{"工作執行中，請等待完成，以免中途寫入被終止。","A task is running. Wait until it finishes to avoid interrupting writes.","処理中です。書き込みを中断しないよう完了までお待ちください。"}),
+        Map.entry("就绪",new String[]{"就緒","Ready","準備完了"}),
+        Map.entry("每次请只拖入一个文件或文件夹。",new String[]{"每次請只拖入一個檔案或資料夾。","Drop one file or folder at a time.","ファイルまたはフォルダーを一つずつドロップしてください。"}),
+        Map.entry("授权接口占位，无激活码或加密功能。",new String[]{"授權介面預留，尚無啟用碼或加密功能。","License interface only; activation and encryption are not implemented.","ライセンス用インターフェースのみ。認証・暗号化は未実装です。"}),
+        Map.entry("错误：",new String[]{"錯誤：","Error: ","エラー："}),
+        Map.entry("错误",new String[]{"錯誤","Error","エラー"}),
+        Map.entry("请将翻译 JSON 文件拖拽至此",new String[]{"請將翻譯 JSON 檔案拖曳至此","Drop your translation JSON here","翻訳 JSON をここにドラッグ"}),
+        Map.entry("已选择翻译字典，可开始汉化",new String[]{"已選擇翻譯字典，可以開始翻譯","Translation dictionary selected","翻訳辞書を選択済み"}),
+        Map.entry("选择翻译 JSON",new String[]{"選擇翻譯 JSON","Choose translation JSON","翻訳 JSON を選択"}),
+        Map.entry("JSON 翻译字典",new String[]{"JSON 翻譯字典","JSON translation dictionary","JSON 翻訳辞書"}),
+        Map.entry("寻找 data...",new String[]{"尋找 data...","Finding data...","data を検索中..."}),
+        Map.entry("没有找到有效 data 文件夹。请直接拖入 data 或检查 Documents 文件访问权限。",new String[]{"找不到有效的 data 資料夾。請直接拖入 data 或檢查 Documents 存取權限。","No valid data folder. Drop data directly or check Documents access permissions.","有効な data フォルダーが見つかりません。data を直接ドロップするか、書類フォルダーへのアクセス権を確認してください。"}),
+        Map.entry("发现多个 data，请选择正确的目录：",new String[]{"找到多個 data，請選擇正確的目錄：","Multiple data folders found. Select the correct one:","複数の data フォルダーが見つかりました。選択してください："}),
+        Map.entry("选择 data",new String[]{"選擇 data","Choose data","data を選択"}),
+        Map.entry("已找到：",new String[]{"已找到：","Found: ","検出："}),
+        Map.entry("下一步：拖入翻译 JSON。",new String[]{"下一步：拖入翻譯 JSON。","Next: drop the translation JSON.","次に翻訳 JSON をドロップしてください。"}),
+        Map.entry("翻译文件：",new String[]{"翻譯檔案：","Translation file: ","翻訳ファイル："}),
+        Map.entry("游戏目录：\n",new String[]{"遊戲目錄：\n","Game directory:\n","ゲームフォルダー：\n"}),
+        Map.entry("\n翻译字典：\n",new String[]{"\n翻譯字典：\n","\nTranslation dictionary:\n","\n翻訳辞書：\n"}),
+        Map.entry("\n\n开始汉化？V3 会创建或保留 data.before-safe-v3 备份。",new String[]{"\n\n開始翻譯？V3 會建立或保留 data.before-safe-v3 備份。","\n\nApply translation? V3 creates or retains the data.before-safe-v3 backup.","\n\n翻訳を適用しますか？V3 は data.before-safe-v3 のバックアップを作成または保持します。"}),
+        Map.entry("确认写入",new String[]{"確認寫入","Confirm changes","書き込みの確認"}),
+        Map.entry("只读预演中...",new String[]{"唯讀預覽中...","Dry run in progress...","プレビュー中..."}),
+        Map.entry("汉化中...",new String[]{"翻譯中...","Applying translation...","翻訳を適用中..."}),
+        Map.entry("预演结束",new String[]{"預覽結束","Dry run finished","プレビュー完了"}),
+        Map.entry("执行结束 · 请检查跳过项",new String[]{"執行結束 · 請檢查略過項目","Finished · check skipped files","完了 · スキップ項目を確認"}),
+        Map.entry("核心退出码 0；请检查上述跳过或警告记录。",new String[]{"核心結束代碼 0；請檢查略過或警告記錄。","Core exit code 0; review skipped files and warnings.","コア終了コード 0。スキップ項目と警告を確認してください。"}),
+        Map.entry("执行失败",new String[]{"執行失敗","Task failed","処理失敗"}),
+        Map.entry("核心退出码：",new String[]{"核心結束代碼：","Core exit code: ","コア終了コード："}),
+        Map.entry("。请检查日志及备份。",new String[]{"。請檢查記錄及備份。",". Check logs and backup.","。ログとバックアップを確認してください。"}),
+        Map.entry("请拖入游戏文件夹或 .app，而不是普通文件。",new String[]{"請拖入遊戲資料夾或 .app，而非一般檔案。","Drop a game folder or .app, not a regular file.","通常のファイルではなくゲームフォルダーか .app をドロップしてください。"}),
+        Map.entry("扫描目录过多，请拖入更具体的游戏文件夹或 data 文件夹。",new String[]{"掃描目錄過多，請拖入更明確的遊戲資料夾或 data 資料夾。","Too many folders. Drop a more specific game or data folder.","フォルダーが多すぎます。ゲームまたは data フォルダーを直接指定してください。"}),
+        Map.entry("请选择翻译字典 JSON 文件。",new String[]{"請選擇翻譯字典 JSON 檔案。","Choose a translation dictionary JSON file.","翻訳辞書の JSON ファイルを選択してください。"}),
+        Map.entry("翻译字典必须在 data 文件夹之外。",new String[]{"翻譯字典必須位於 data 資料夾之外。","The translation dictionary must be outside data.","翻訳辞書は data フォルダーの外に置いてください。"}),
+        Map.entry("未找到可运行的 Python 3.10+。请检查 python3 或设置 RPG_PYTHON；若位于文稿目录，请检查终端权限。",new String[]{"找不到可執行的 Python 3.10+。請檢查 python3 或設定 RPG_PYTHON；若位於文件目錄，請檢查存取權限。","Python 3.10+ not found. Install Python or set RPG_PYTHON; check folder access permissions.","Python 3.10 以上が見つかりません。Python をインストールするか RPG_PYTHON を設定し、アクセス権を確認してください。"}),
+        Map.entry("游戏 data 目录已失效。",new String[]{"遊戲 data 目錄已失效。","The game data folder is no longer valid.","ゲームの data フォルダーが無効です。"}),
+        Map.entry("缺少内置核心：",new String[]{"缺少內建核心：","Missing bundled core: ","同梱コアが見つかりません："}),
+        Map.entry("使用游戏目录中与内置核心一致的 V3。",new String[]{"使用遊戲目錄中與內建核心一致的 V3。","Using the identical V3 in the game folder.","ゲームフォルダー内の同一の V3 を使用します。"}),
+        Map.entry("使用临时内置 V3；不覆盖游戏目录中的现有脚本。",new String[]{"使用暫存的內建 V3；不覆寫遊戲目錄中的現有腳本。","Using a temporary copy of V3; existing scripts are not overwritten.","V3 の一時コピーを使用します。既存スクリプトは上書きしません。"}),
+        Map.entry("游戏数据：",new String[]{"遊戲資料：","Game data: ","ゲームデータ："}),
+        Map.entry("翻译字典：",new String[]{"翻譯字典：","Translation dictionary: ","翻訳辞書："}),
+        Map.entry("临时脚本清理失败：",new String[]{"暫存腳本清除失敗：","Could not remove temporary script: ","一時スクリプトを削除できません："}),
+        Map.entry("开发模式 · 未启用付费授权",new String[]{"開發模式 · 尚未啟用付費授權","Development mode · paid licensing disabled","開発モード · 有料ライセンス未実装"}),
+        Map.entry("核心运行日志目前仍为中文。",new String[]{"核心執行記錄目前仍為中文。","Core execution logs are currently in Chinese.","コアの実行ログは現在中国語です。"}));
+}
