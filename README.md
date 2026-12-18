@@ -1,0 +1,2 @@
+# RPGTranslationPatcher
+解决了外挂翻译在Linux还有macos上无法运行导致只能啃生肉的问题。
